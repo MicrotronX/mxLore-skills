@@ -47,9 +47,15 @@ if [ "$mode" = "--all" ]; then
 fi
 
 if [ "$mode" = "--range" ]; then
-  diff=$(git diff -U0 "${2:?usage: check-public.sh --range A..B}" -- "${SCOPE[@]}")
+  diff=$(git diff -U0 "${2:?usage: check-public.sh --range A..B}" -- "${SCOPE[@]}") || {
+    echo "ERROR: git diff failed (bad range or not a git repo) - cannot verify, refusing to report OK" >&2
+    exit 2
+  }
 else
-  diff=$(git diff --cached -U0 -- "${SCOPE[@]}")
+  diff=$(git diff --cached -U0 -- "${SCOPE[@]}") || {
+    echo "ERROR: git diff failed (not a git repo?) - cannot verify, refusing to report OK" >&2
+    exit 2
+  }
 fi
 
 added=$(printf '%s\n' "$diff" | grep '^+' | grep -v '^+++' || true)
