@@ -81,7 +81,7 @@ claude mcp add -s user --transport http mxai-knowledge \
 mxBugChecker/          — Bug finder with verification
 mxDecision/            — ADR documentation
 mxDesignChecker/       — Code & design review
-  rules/               — Review rules (Delphi, web, general, spec)
+  references/          — Review rules (Delphi, web, general, spec)
 mxHealth/              — Knowledge DB health checks
 mxHelp/                — Skill overview and help
 mxInitProject/         — Project bootstrapping
@@ -94,7 +94,7 @@ mxSave/                — Session persistence
 mxSetup/               — Developer onboarding
 mxSpec/                — Specification writing
 _shared/               — Shared rule files the skills read (installed to ~/.claude/skills/_shared)
-hooks/                 — 9 automation hooks + 1 notes file (recall gate, orchestration, env guard, status line)
+hooks/                 — 10 automation hooks + 1 notes file (recall gate, orchestration, env guard, status line)
 reference/             — Delphi, PHP/web, encoding guides + MCP tools reference
 setup-version.json     — Skills release version
 ```
@@ -121,7 +121,7 @@ Claude: Recalls the plan, your progress, and relevant lessons
 - [mxLore MCP Server](https://github.com/MicrotronX/mxLore) (self-hosted)
 - [Claude Code](https://claude.ai/claude-code) CLI or IDE extension
 - MariaDB 10.6+
-- [Node.js](https://nodejs.org/) for the hooks (7 of the 9 are Node scripts; without it the skills still work, but state tracking and the recall gate stay silent)
+- [Node.js](https://nodejs.org/) for the hooks (8 of the 10 are Node scripts; without it the skills still work, but state tracking and the recall gate stay silent)
 - An API key — created in the mxLore server's Admin UI (<http://localhost:8081>)
 
 ## Links
